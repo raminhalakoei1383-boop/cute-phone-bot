@@ -105,6 +105,7 @@ class BotOverlayService : Service() {
 
     private fun openMenu() {
         val items: List<Pair<String, () -> Unit>> = listOf(
+            "🎤 دستور صوتی" to { startActivity(Intent(applicationContext, VoiceActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
             "🔦 چراغ قوه" to { say(BotActions.toggleFlashlight(applicationContext)) },
             "🔊 صدا بیشتر" to { say(BotActions.volume(applicationContext, up = true)) },
             "🔉 صدا کمتر" to { say(BotActions.volume(applicationContext, up = false)) },
